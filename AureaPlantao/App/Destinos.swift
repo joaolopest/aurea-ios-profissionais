@@ -44,7 +44,7 @@ enum Destino: String, CaseIterable, Identifiable, Sendable {
     // Painel
     case plantao, contatos, pacientes, intervencoes, cadeiras, toxicidade, navegacao
     // Admin
-    case inicioAdmin, limiares, cadastros, orientacoes, protocolos, medicamentos, equipe, acessos, pesquisa
+    case inicioAdmin, limiares, cadastros, orientacoes, perguntasDoCheckIn, protocolos, medicamentos, equipe, acessos, pesquisa
     // Comum
     case mais
 
@@ -53,7 +53,7 @@ enum Destino: String, CaseIterable, Identifiable, Sendable {
     var perfil: String? {
         switch self {
         case .plantao, .contatos, .pacientes, .intervencoes, .cadeiras, .toxicidade, .navegacao: "PROFISSIONAL"
-        case .inicioAdmin, .limiares, .cadastros, .orientacoes, .protocolos, .medicamentos, .equipe, .acessos, .pesquisa: "ADMINISTRADOR"
+        case .inicioAdmin, .limiares, .cadastros, .orientacoes, .perguntasDoCheckIn, .protocolos, .medicamentos, .equipe, .acessos, .pesquisa: "ADMINISTRADOR"
         case .mais: nil
         }
     }
@@ -74,6 +74,9 @@ enum Destino: String, CaseIterable, Identifiable, Sendable {
             a.tem("EDITAR_ALGORITMO", "PUBLICAR_ALGORITMO", "GERENCIAR_CADASTROS")
         // GET /admin/orientacoes é `comLeitura`; editar exige EDITAR_ORIENTACAO (a tela decide)
         case .orientacoes:
+            a.tem("EDITAR_ALGORITMO", "PUBLICAR_ALGORITMO", "GERENCIAR_CADASTROS")
+        // GET /admin/sintomas é `comLeitura`; escrever o emoji exige EDITAR_ALGORITMO (a tela decide)
+        case .perguntasDoCheckIn:
             a.tem("EDITAR_ALGORITMO", "PUBLICAR_ALGORITMO", "GERENCIAR_CADASTROS")
         case .cadastros, .protocolos, .medicamentos:
             a.tem("GERENCIAR_CADASTROS")
@@ -109,6 +112,7 @@ enum Destino: String, CaseIterable, Identifiable, Sendable {
         case .limiares: "Algoritmo"
         case .cadastros: "Cadastros"
         case .orientacoes: "Orientações"
+        case .perguntasDoCheckIn: "Perguntas do check-in"
         case .protocolos: "Protocolos"
         case .medicamentos: "Medicamentos"
         case .equipe: "Equipe"
@@ -126,6 +130,7 @@ enum Destino: String, CaseIterable, Identifiable, Sendable {
         case .toxicidade: "Sintomas por protocolo, na janela que você escolher"
         case .navegacao: "Internados, barreiras e pendências do serviço"
         case .orientacoes: "O que o paciente lê depois de cada check-in"
+        case .perguntasDoCheckIn: "O rosto de cada sintoma no check-in"
         case .protocolos: "Protocolos de quimioterapia do serviço"
         case .medicamentos: "Catálogo usado nas prescrições"
         case .equipe: "Contas, funções e permissões da equipe"
@@ -148,6 +153,7 @@ enum Destino: String, CaseIterable, Identifiable, Sendable {
         case .limiares: "slider.horizontal.3"
         case .cadastros: "person.text.rectangle"
         case .orientacoes: "text.book.closed"
+        case .perguntasDoCheckIn: "face.smiling"
         case .protocolos: "list.bullet.clipboard"
         case .medicamentos: "pills"
         case .equipe: "person.badge.key"

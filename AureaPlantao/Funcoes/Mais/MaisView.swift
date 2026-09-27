@@ -36,6 +36,7 @@ func telaSecundaria(_ destino: Destino) -> some View {
     case .toxicidade: ToxicidadeView()
     case .navegacao: NavegacaoView()
     case .orientacoes: OrientacoesView()
+    case .perguntasDoCheckIn: PerguntasDoCheckInView()
     case .protocolos: ProtocolosView()
     case .medicamentos: MedicamentosView()
     case .equipe: EquipeView()

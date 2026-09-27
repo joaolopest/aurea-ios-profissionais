@@ -70,6 +70,11 @@ final class ClienteAPI: Sendable {
         try await chamar(caminho, metodo: "PATCH", consulta: [], corpo: corpo)
     }
 
+    /// PUT — substitui um valor pontual inteiro (o emoji de um sintoma, por exemplo).
+    func substituir<T: Decodable & Sendable, C: Encodable & Sendable>(_ caminho: String, corpo: C) async throws -> T {
+        try await chamar(caminho, metodo: "PUT", consulta: [], corpo: corpo)
+    }
+
     /// DELETE — remove contato, alergia, comorbidade, evento de agenda.
     func remover(_ caminho: String) async throws {
         let _: Vazio = try await chamar(caminho, metodo: "DELETE", consulta: [], corpo: Optional<Vazio>.none)
